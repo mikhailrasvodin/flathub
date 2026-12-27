@@ -56,9 +56,9 @@ modules:
     sources:
       - type: extra-data
         filename: boxjay.deb
-        url: https://github.com/lurip-dev/boxjay-releases/releases/download/v1.0.2832/boxjay_1.0.2832-1_amd64.deb
-        sha256: 761b7b7de41a0cfeebd5a4e4094049947bcd4d25018c42aba9dd6b815fa0c9a4
-        size: 176015328
+        url: https://github.com/lurip-dev/boxjay-releases/releases/download/v1.0.2860/boxjay_1.0.2860-1_amd64.deb
+        sha256: 2706f1eaaceb6a86701a71b5bb2e6a96de521443b074324cad82663b7a9485f5
+        size: 176135342
         only-arches:
           - x86_64
       - type: script
@@ -70,9 +70,6 @@ modules:
       - type: script
         dest-filename: boxjay.sh
         commands:
-          # Boxjay saves to ~/Downloads; where the folder has a translated name, that path leads to the real one.
-          - downloads=$(xdg-user-dir DOWNLOAD)
-          - if [ -d "$downloads" ] && [ ! -e "$HOME/Downloads" ]; then ln -s "$downloads" "$HOME/Downloads"; fi
           - exec /app/extra/boxjay/bin/Boxjay "$@"
       - type: file
         path: dev.lurip.boxjay.desktop
